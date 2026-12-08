@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +21,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk Salati.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Salati-APK
-          path: app/build/outputs/apk/release/*.apk
+          path: Salati.apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: صلاتي — إصدار ${{ github.run_number }}
+          body: حمّل ملف Salati.apk وثبّته على جوالك.
+          files: Salati.apk
+          make_latest: true
