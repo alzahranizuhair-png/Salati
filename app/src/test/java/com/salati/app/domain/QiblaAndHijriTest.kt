@@ -21,9 +21,9 @@ class QiblaAndHijriTest {
     }
 
     @Test
-    fun distanceRiyadhToMakkahIsAbout870Km() {
+    fun distanceRiyadhToMakkahIsAbout790Km() {
         val d = QiblaCalculator.distanceKm(Coordinates(24.7136, 46.6753))
-        assertTrue("was $d", abs(d - 870) < 15)
+        assertTrue("was $d", abs(d - 790) < 10)
     }
 
     @Test
