@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mosque dome and crescent on a 108dp adaptive-icon canvas (safe zone 66dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- crescent -->
+    <path android:fillColor="#E5C27A"
+        android:pathData="M53,30 a6,6 0 1,0 6,8 a4.6,4.6 0 1,1 -6,-8 z" />
+    <!-- dome -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,40 C44,44 38,52 38,60 L70,60 C70,52 64,44 54,40 Z" />
+    <!-- base -->
+    <path android:fillColor="#FFFFFF" android:pathData="M36,62 L72,62 L72,78 L36,78 Z" />
+    <!-- door -->
+    <path android:fillColor="#0F5C4D"
+        android:pathData="M50,78 L50,70 C50,67.5 52,66 54,66 C56,66 58,67.5 58,70 L58,78 Z" />
+    <!-- minarets -->
+    <path android:fillColor="#FFFFFF" android:pathData="M29,50 L33,50 L33,78 L29,78 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M75,50 L79,50 L79,78 L75,78 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M31,43 L34,50 L28,50 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M77,43 L80,50 L74,50 Z" />
+</vector>

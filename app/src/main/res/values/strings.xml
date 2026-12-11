@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Salati</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Prayers</string>
+    <string name="nav_qibla">Qibla</string>
+    <string name="nav_quran">Quran</string>
+    <string name="nav_hadith">Hadith</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_jumuah">Jumu\'ah</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+
+    <!-- Home -->
+    <string name="next_prayer">Next prayer</string>
+    <string name="time_remaining">Time remaining</string>
+    <string name="iqama_in">Iqama at %1$s</string>
+    <string name="no_location_title">Set your location</string>
+    <string name="no_location_body">Prayer times need your location. Use GPS or choose a city.</string>
+    <string name="choose_location">Choose location</string>
+    <string name="hadith_of_the_day">Hadith of the day</string>
+    <string name="silent_active_title">Silent mode is on for prayer</string>
+    <string name="silent_active_body">Sound will be restored at %1$s</string>
+    <string name="restore_now">Restore sound now</string>
+    <string name="calc_method_label">Umm Al-Qura, Makkah</string>
+    <string name="permissions_needed">Some permissions are needed</string>
+    <string name="review">Review</string>
+    <string name="today">Today</string>
+
+    <!-- Permissions -->
+    <string name="permissions_title">Permissions</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_desc">Show Adhan and Iqama notifications.</string>
+    <string name="perm_exact_alarm">Alarms &amp; reminders</string>
+    <string name="perm_exact_alarm_desc">Needed so the Adhan starts exactly on time.</string>
+    <string name="perm_dnd">Do Not Disturb access</string>
+    <string name="perm_dnd_desc">Needed to silence the phone during prayer and restore it afterwards.</string>
+    <string name="perm_location">Location</string>
+    <string name="perm_location_desc">Calculate prayer times and Qibla for where you are.</string>
+    <string name="perm_battery">Battery optimisation</string>
+    <string name="perm_battery_desc">Some phones delay alarms. Exclude Salati from battery optimisation if the Adhan is late.</string>
+    <string name="granted">Granted</string>
+    <string name="grant">Grant</string>
+    <string name="open_settings">Open settings</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Qibla direction</string>
+    <string name="qibla_bearing">%1$s° from true north</string>
+    <string name="qibla_distance">%1$s km to the Kaaba</string>
+    <string name="qibla_aligned">You are facing the Qibla</string>
+    <string name="qibla_turn">Rotate your phone until the arrow points up</string>
+    <string name="qibla_calibrate">Compass accuracy is low. Move your phone in a figure-8 to calibrate.</string>
+    <string name="qibla_no_sensor">This device has no compass sensor. Use the bearing above with a physical compass.</string>
+    <string name="qibla_flat">Hold your phone flat, away from metal and magnets.</string>
+
+    <!-- Quran -->
+    <string name="quran_title">The Holy Quran</string>
+    <string name="search_surah">Search surah or ayah</string>
+    <string name="ayahs_count">%1$d ayahs</string>
+    <string name="makki">Makki</string>
+    <string name="madani">Madani</string>
+    <string name="continue_reading">Continue reading</string>
+    <string name="surah_ayah">%1$s, ayah %2$d</string>
+    <string name="importing_content">Preparing Quran and Hadith for offline use…</string>
+    <string name="import_failed">Couldn\'t prepare the content. Tap to try again.</string>
+    <string name="retry">Retry</string>
+    <string name="tafsir">Tafsir (Al-Muyassar)</string>
+    <string name="translation">Translation</string>
+    <string name="play_ayah">Play this ayah</string>
+    <string name="play_from_here">Play from here</string>
+    <string name="stop">Stop</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="copied">Copied</string>
+    <string name="bookmark">Bookmark</string>
+    <string name="remove_bookmark">Remove bookmark</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="reader_settings">Reading settings</string>
+    <string name="font_size">Font size</string>
+    <string name="text_color">Text colour</string>
+    <string name="show_translation">Show English translation</string>
+    <string name="reciter">Reciter</string>
+    <string name="juz">Juz %1$d</string>
+    <string name="page">Page %1$d</string>
+    <string name="sajda">Sajda</string>
+    <string name="audio_needs_internet">Recitation streams from the internet the first time, then plays from cache.</string>
+    <string name="audio_error">Couldn\'t play the recitation. Check your connection.</string>
+    <string name="search_results">Results</string>
+    <string name="no_results">No results</string>
+    <string name="color_default">Default</string>
+
+    <!-- Hadith -->
+    <string name="hadith_title">Sahih al-Bukhari</string>
+    <string name="search_hadith">Search hadith</string>
+    <string name="hadith_number">Hadith %1$d</string>
+    <string name="hadith_count">%1$d hadiths</string>
+    <string name="favorites">Favourites</string>
+    <string name="add_favorite">Add to favourites</string>
+    <string name="remove_favorite">Remove from favourites</string>
+    <string name="show_english">Show English</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="section_general">General</string>
+    <string name="section_prayers">Prayers</string>
+    <string name="section_location">Location</string>
+    <string name="section_about">About</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">English</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="dynamic_color">Dynamic colour (Android 12+)</string>
+    <string name="hijri_adjustment">Hijri date adjustment</string>
+    <string name="days_value">%1$+d days</string>
+    <string name="ramadan_isha">Isha 120 min after Maghrib in Ramadan</string>
+    <string name="ramadan_isha_desc">Umm Al-Qura rule; otherwise 90 minutes.</string>
+    <string name="silent_method">Silencing method</string>
+    <string name="silent_method_dnd_rule">Do Not Disturb (Salati rule)</string>
+    <string name="silent_method_dnd_rule_desc">Recommended. Android restores your own settings automatically.</string>
+    <string name="silent_method_dnd">Do Not Disturb (priority only)</string>
+    <string name="silent_method_dnd_desc">Turns on DND and restores your previous DND state.</string>
+    <string name="silent_method_silent">Silent ringer</string>
+    <string name="silent_method_silent_desc">Sets the ringer to silent and restores the previous mode.</string>
+    <string name="silent_method_vibrate">Vibrate</string>
+    <string name="silent_method_vibrate_desc">Sets the ringer to vibrate. Works without DND access.</string>
+    <string name="test_adhan">Test Adhan</string>
+    <string name="about_body">Prayer times use the Umm Al-Qura method (Fajr 18.5°, Isha 90 min after Maghrib). Everything is calculated on your device. Recitations stream from everyayah.com.</string>
+    <string name="data_sources">Data sources</string>
+    <string name="data_sources_body">Quran text: King Fahd Complex (Hafs) via Tanzil/fawazahmed0 · Translation: Saheeh International · Tafsir: Al-Muyassar · Hadith: Sahih al-Bukhari (Arabic &amp; English) · Fonts: Amiri Quran, IBM Plex Sans Arabic (OFL).</string>
+    <string name="version">Version %1$s</string>
+
+    <!-- Location -->
+    <string name="location_title">Location</string>
+    <string name="use_gps">Use current location (GPS)</string>
+    <string name="locating">Locating…</string>
+    <string name="location_failed">Couldn\'t get your location. Check that location is turned on.</string>
+    <string name="choose_city">Choose a city</string>
+    <string name="search_city">Search city</string>
+    <string name="manual_coordinates">Enter coordinates manually</string>
+    <string name="latitude">Latitude</string>
+    <string name="longitude">Longitude</string>
+    <string name="location_name">Name (optional)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="invalid_coordinates">Enter a latitude between −90 and 90 and a longitude between −180 and 180.</string>
+    <string name="current_location">Current: %1$s</string>
+    <string name="custom_location">Custom location</string>
+    <string name="gps_location">GPS location</string>
+    <string name="refresh_gps_daily">Update GPS location automatically</string>
+
+    <!-- Prayer configuration -->
+    <string name="prayer_settings_title">%1$s settings</string>
+    <string name="adhan_mode">Adhan</string>
+    <string name="adhan_mode_full">Full Adhan audio</string>
+    <string name="adhan_mode_notification">Notification only</string>
+    <string name="adhan_mode_off">Off</string>
+    <string name="adhan_sound">Adhan voice</string>
+    <string name="custom_adhan">Custom audio file…</string>
+    <string name="custom_adhan_selected">Custom: %1$s</string>
+    <string name="iqama_delay">Iqama after Adhan</string>
+    <string name="minutes_value">%1$d min</string>
+    <string name="iqama_reminder">Iqama reminder</string>
+    <string name="silent_during_prayer">Silence phone during prayer</string>
+    <string name="silent_during_prayer_desc">From the Adhan until the prayer ends after Iqama.</string>
+    <string name="prayer_duration">Prayer length after Iqama</string>
+    <string name="silent_total">Silent from %1$s until %2$s</string>
+    <string name="pre_alert">Reminder before Adhan</string>
+    <string name="off">Off</string>
+    <string name="apply_to_all">Apply to all prayers</string>
+    <string name="dnd_permission_missing">Do Not Disturb access is missing. Silencing falls back to vibrate.</string>
+
+    <!-- Adhan sounds -->
+    <string name="adhan_makkah">Makkah</string>
+    <string name="adhan_alafasy">Mishary Alafasy</string>
+    <string name="adhan_qatami">Nasser Al-Qatami</string>
+    <string name="adhan_zahrani">Mansour Az-Zahrani</string>
+    <string name="adhan_fajr">Fajr Adhan</string>
+
+    <!-- Notifications -->
+    <string name="channel_adhan">Adhan</string>
+    <string name="channel_adhan_desc">Plays the Adhan at prayer time.</string>
+    <string name="channel_prayer">Prayer reminders</string>
+    <string name="channel_prayer_desc">Prayer time, reminder and Iqama notifications.</string>
+    <string name="channel_silent">Prayer silence</string>
+    <string name="channel_silent_desc">Shown while the phone is silenced for prayer.</string>
+    <string name="channel_quran">Quran recitation</string>
+    <string name="notif_adhan_title">Time for %1$s</string>
+    <string name="notif_adhan_body">Adhan is playing</string>
+    <string name="notif_prayer_time_body">It\'s time to pray %1$s</string>
+    <string name="notif_iqama_title">Iqama for %1$s</string>
+    <string name="notif_iqama_body">Iqama is now</string>
+    <string name="notif_pre_alert_title">%1$s in %2$d minutes</string>
+    <string name="notif_pre_alert_body">Prepare for prayer</string>
+    <string name="notif_silent_title">Phone silenced for %1$s</string>
+    <string name="notif_permission_dnd">Grant Do Not Disturb access so Salati can silence your phone.</string>
+    <string name="action_stop_adhan">Stop Adhan</string>
+</resources>
