@@ -41,6 +41,16 @@ interface QuranDao {
     )
     suspend fun search(plainQuery: String, rawQuery: String, limit: Int): List<AyahSearchRow>
 
+    @Query(
+        """
+        SELECT a.id, a.surah, a.ayah, a.juz, a.page, a.sajda, a.text_ar, a.translation_en, a.tafsir_ar,
+               (b.ayah_id IS NOT NULL) AS bookmarked
+        FROM ayah a LEFT JOIN ayah_bookmark b ON b.ayah_id = a.id
+        WHERE a.id = :id
+        """
+    )
+    suspend fun ayah(id: Int): AyahWithBookmark?
+
     @Query("SELECT COUNT(*) FROM ayah")
     suspend fun ayahCount(): Int
 

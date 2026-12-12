@@ -27,7 +27,10 @@ import java.util.Locale
  * simple (no DI framework) so the dependency graph is easy to read and test.
  */
 class AppContainer(context: Context) {
-    private val appContext = context.applicationContext
+    val appContext: Context = context.applicationContext
+
+    /** Application-lifetime scope for work that must outlive a screen (writes, rescheduling). */
+    val appScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
 
     val settingsRepository: SettingsRepository by lazy { SettingsDataStore(appContext) }
     val runtimeState: RuntimeStateStore by lazy { RuntimeStateStore(appContext) }
@@ -44,8 +47,24 @@ class AppContainer(context: Context) {
     val soundController: SoundModeController by lazy { SoundModeController(appContext, runtimeState) }
     val alarmScheduler: PrayerAlarmScheduler by lazy { PrayerAlarmScheduler(appContext) }
     val scheduleCoordinator: PrayerScheduleCoordinator by lazy {
-        PrayerScheduleCoordinator(settingsRepository, runtimeState, alarmScheduler, soundController, notifications, getPrayerTimes)
+        PrayerScheduleCoordinator(
+            settingsRepository, runtimeState, alarmScheduler, soundController, notifications, getPrayerTimes,
+            afterPrayerAdhkarEnabled = { smartStore.current().let { it.afterPrayerEnabled || it.morningEveningEnabled } },
+        )
     }
+
+    val mushafRepository by lazy { com.salati.app.data.mushaf.MushafRepository(appContext) }
+    val mushafState by lazy { com.salati.app.data.mushaf.MushafStateStore(appContext) }
+    val ibnKathir by lazy { com.salati.app.data.mushaf.TafsirIbnKathirRepository(appContext) }
+
+    val adhkarRepository by lazy { com.salati.app.data.adhkar.AdhkarRepository(appContext) }
+    val smartStore by lazy { com.salati.app.data.adhkar.SmartAdhkarStore(appContext) }
+    val smartAdhkar by lazy {
+        com.salati.app.smart.SmartAdhkarEngine(appContext, smartStore, adhkarRepository, notifications, runtimeState, settingsRepository, getPrayerTimes)
+    }
+
+    val hifzStore by lazy { com.salati.app.data.hifz.HifzStore(appContext) }
+    val voskModels by lazy { com.salati.app.speech.VoskModelManager(appContext) }
 
     val quranAudioCache: QuranAudioCache by lazy { QuranAudioCache(appContext) }
     val quranPlayer: QuranPlayerController by lazy { QuranPlayerController(appContext) }

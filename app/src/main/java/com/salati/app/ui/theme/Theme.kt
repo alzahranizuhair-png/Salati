@@ -15,56 +15,98 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.salati.app.R
 import com.salati.app.domain.model.ThemeMode
 
-val Emerald = Color(0xFF0F5C4D)
-val EmeraldLight = Color(0xFF7FD6BF)
-val Gold = Color(0xFFC9A253)
-val GoldLight = Color(0xFFE8CB8A)
+// Direction B — "Dark luxury": deep navy, refined gold, ivory. Tokens from the design team's theme.json.
+val Navy = Color(0xFF0B1426)
+val NavyDeep = Color(0xFF090E1A)
+val Gold = Color(0xFFE2C47F)
+val GoldDeep = Color(0xFFA07B2C)
+val Ivory = Color(0xFFFAF7F0)
+
+// Legacy names still referenced by some screens.
+val Emerald = Navy
+val EmeraldLight = Gold
+val GoldLight = Color(0xFFF7E5B8)
 
 private val LightColors = lightColorScheme(
-    primary = Emerald,
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFCDEDE3),
-    onPrimaryContainer = Color(0xFF00201A),
-    secondary = Color(0xFF8A6A2B),
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFF6E4BF),
-    onSecondaryContainer = Color(0xFF2B1F00),
-    tertiary = Color(0xFF3F6374),
-    background = Color(0xFFF7F8F5),
-    onBackground = Color(0xFF191C1B),
-    surface = Color(0xFFF7F8F5),
-    onSurface = Color(0xFF191C1B),
-    surfaceVariant = Color(0xFFDCE5E0),
-    onSurfaceVariant = Color(0xFF404945),
-    surfaceContainer = Color(0xFFEDF1EE),
-    surfaceContainerHigh = Color(0xFFE6ECE8),
-    outline = Color(0xFF707975),
+    primary = Color(0xFF1B2A4E),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFDDE3F2),
+    onPrimaryContainer = Color(0xFF0B1630),
+    secondary = Color(0xFF7A5B16),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFF4E6C3),
+    onSecondaryContainer = Color(0xFF2E2104),
+    tertiary = Color(0xFF2C6A5C),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFCDEBE2),
+    onTertiaryContainer = Color(0xFF062A22),
+    background = Color(0xFFFAF7F0),
+    onBackground = Color(0xFF141A2A),
+    surface = Color(0xFFFFFCF6),
+    onSurface = Color(0xFF141A2A),
+    surfaceVariant = Color(0xFFE9E3D5),
+    onSurfaceVariant = Color(0xFF474C5A),
+    surfaceContainer = Color(0xFFF3EEE3),
+    surfaceContainerHigh = Color(0xFFECE6D8),
+    outline = Color(0xFF787C88),
+    outlineVariant = Color(0xFFD6CFBF),
+    error = Color(0xFFB3261E),
+    onError = Color(0xFFFFFFFF),
 )
 
 private val DarkColors = darkColorScheme(
-    primary = EmeraldLight,
-    onPrimary = Color(0xFF00382D),
-    primaryContainer = Color(0xFF0F5C4D),
-    onPrimaryContainer = Color(0xFFCDEDE3),
-    secondary = GoldLight,
-    onSecondary = Color(0xFF3F2E00),
-    secondaryContainer = Color(0xFF5C4512),
-    onSecondaryContainer = Color(0xFFF6E4BF),
-    tertiary = Color(0xFFA7CCDF),
-    background = Color(0xFF0B1412),
-    onBackground = Color(0xFFE0E4E1),
-    surface = Color(0xFF0B1412),
-    onSurface = Color(0xFFE0E4E1),
-    surfaceVariant = Color(0xFF26302D),
-    onSurfaceVariant = Color(0xFFBFC9C4),
-    surfaceContainer = Color(0xFF151F1C),
-    surfaceContainerHigh = Color(0xFF1C2724),
-    outline = Color(0xFF89938F),
+    primary = Color(0xFFE2C47F),
+    onPrimary = Color(0xFF2D2104),
+    primaryContainer = Color(0xFF3B2F14),
+    onPrimaryContainer = Color(0xFFF7E5B8),
+    secondary = Color(0xFFB7C4E2),
+    onSecondary = Color(0xFF1B2944),
+    secondaryContainer = Color(0xFF25324E),
+    onSecondaryContainer = Color(0xFFDAE3F8),
+    tertiary = Color(0xFF8ED2BF),
+    onTertiary = Color(0xFF00382D),
+    tertiaryContainer = Color(0xFF164F43),
+    onTertiaryContainer = Color(0xFFC4F0E3),
+    background = Color(0xFF090E1A),
+    onBackground = Color(0xFFE8E4DA),
+    surface = Color(0xFF0C1322),
+    onSurface = Color(0xFFE8E4DA),
+    surfaceVariant = Color(0xFF232D44),
+    onSurfaceVariant = Color(0xFFBAC0CF),
+    surfaceContainer = Color(0xFF131B2E),
+    surfaceContainerHigh = Color(0xFF1A2339),
+    outline = Color(0xFF7A839A),
+    outlineVariant = Color(0xFF2E3850),
+    error = Color(0xFFF2B8B5),
+    onError = Color(0xFF601410),
 )
+
+/** Extra design tokens that Material 3 has no role for. */
+@androidx.compose.runtime.Immutable
+data class QuranColors(
+    val accent: Color,
+    val mushafPaper: Color,
+    val onMushafPaper: Color,
+    val mushafFrame: Color,
+    val heroCard: Color,
+    val isDark: Boolean,
+)
+
+private val LightQuranColors = QuranColors(
+    accent = Color(0xFFA07B2C), mushafPaper = Color(0xFFFBF5E6), onMushafPaper = Color(0xFF1E1A12),
+    mushafFrame = Color(0xFFA07B2C), heroCard = Color(0xFFDDE3F2), isDark = false,
+)
+private val DarkQuranColors = QuranColors(
+    accent = Color(0xFFC9A75E), mushafPaper = Color(0xFF14120D), onMushafPaper = Color(0xFFEADFC4),
+    mushafFrame = Color(0xFF8E7440), heroCard = Color(0xFF0F1830), isDark = true,
+)
+
+val LocalQuranColors = androidx.compose.runtime.staticCompositionLocalOf { DarkQuranColors }
 
 val PlexArabic = FontFamily(
     Font(R.font.plex_arabic_regular, FontWeight.Normal),
@@ -94,6 +136,14 @@ private val AppTypography = Typography(
     labelSmall = base.labelSmall.copy(fontFamily = PlexArabic),
 )
 
+private val AppShapes = androidx.compose.material3.Shapes(
+    extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(6.dp),
+    small = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+    medium = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+    large = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+    extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
+)
+
 val QuranTextStyle = TextStyle(fontFamily = QuranFont, fontSize = 26.sp, lineHeight = 52.sp)
 
 @Composable
@@ -114,5 +164,7 @@ fun SalatiTheme(
         dark -> DarkColors
         else -> LightColors
     }
-    MaterialTheme(colorScheme = colors, typography = AppTypography, content = content)
+    androidx.compose.runtime.CompositionLocalProvider(LocalQuranColors provides if (dark) DarkQuranColors else LightQuranColors) {
+        MaterialTheme(colorScheme = colors, typography = AppTypography, shapes = AppShapes, content = content)
+    }
 }

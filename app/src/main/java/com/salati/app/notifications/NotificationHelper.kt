@@ -38,7 +38,57 @@ class NotificationHelper(private val context: Context) {
             description = context.getString(R.string.channel_silent_desc)
             setSound(null, null)
         }
-        nm.createNotificationChannels(listOf(adhan, prayer, silent))
+        val fallbackSound = com.salati.app.audio.AdhanSoundCatalog.defaultUri(context)
+        val adhanFallback = NotificationChannel(CHANNEL_ADHAN_FALLBACK, context.getString(R.string.channel_adhan), NotificationManager.IMPORTANCE_HIGH).apply {
+            description = context.getString(R.string.channel_adhan_desc)
+            setSound(
+                fallbackSound,
+                android.media.AudioAttributes.Builder()
+                    .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build(),
+            )
+        }
+        val adhkar = NotificationChannel(CHANNEL_ADHKAR, context.getString(R.string.channel_adhkar), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = context.getString(R.string.channel_adhkar_desc)
+        }
+        nm.createNotificationChannels(listOf(adhan, prayer, silent, adhanFallback, adhkar))
+    }
+
+    /** Used only when Android refuses to start the Adhan service: the channel sound is the Adhan. */
+    fun showAdhanFallback(prayer: Prayer, friday: Boolean) {
+        val name = context.getString(prayerLabelRes(prayer, friday))
+        post(ID_ADHAN, NotificationCompat.Builder(context, CHANNEL_ADHAN_FALLBACK)
+            .setSmallIcon(R.drawable.ic_stat_salati)
+            .setContentTitle(context.getString(R.string.notif_adhan_title, name))
+            .setContentText(context.getString(R.string.notif_prayer_time_body, name))
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setAutoCancel(true)
+            .setContentIntent(openApp())
+            .build())
+    }
+
+    /** Context adhkar (leaving home, entering the mosque, riding the car ...). Tapping opens the category. */
+    fun showAdhkar(notificationId: Int, title: String, body: String, categoryId: Int) {
+        val open = PendingIntent.getActivity(
+            context, REQ_ADHKAR_BASE + categoryId,
+            Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                .putExtra(MainActivity.EXTRA_OPEN_ADHKAR, categoryId),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        post(notificationId, NotificationCompat.Builder(context, CHANNEL_ADHKAR)
+            .setSmallIcon(R.drawable.ic_stat_salati)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setAutoCancel(true)
+            .setTimeoutAfter(30 * 60_000L)
+            .setContentIntent(open)
+            .build())
     }
 
     fun canPost(): Boolean =
@@ -159,6 +209,9 @@ class NotificationHelper(private val context: Context) {
         const val CHANNEL_ADHAN = "adhan"
         const val CHANNEL_PRAYER = "prayer"
         const val CHANNEL_SILENT = "prayer_silence"
+        const val CHANNEL_ADHAN_FALLBACK = "adhan_fallback_v1"
+        const val CHANNEL_ADHKAR = "adhkar"
+        const val ID_ADHKAR_BASE = 100
 
         const val ID_ADHAN = 1
         const val ID_PRAYER = 2
@@ -171,5 +224,6 @@ class NotificationHelper(private val context: Context) {
         private const val REQ_RESTORE_NOW = 2
         private const val REQ_OPEN_APP = 3
         private const val REQ_DND_SETTINGS = 4
+        private const val REQ_ADHKAR_BASE = 1000
     }
 }

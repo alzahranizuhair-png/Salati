@@ -24,6 +24,7 @@ class PrayerScheduleCoordinator(
     private val soundController: SoundModeController,
     private val notifications: NotificationHelper,
     private val getPrayerTimes: GetPrayerTimesUseCase,
+    private val afterPrayerAdhkarEnabled: suspend () -> Boolean = { false },
     private val clock: Clock = Clock.systemUTC(),
 ) {
     private val mutex = Mutex()
@@ -50,7 +51,7 @@ class PrayerScheduleCoordinator(
         val location = current.location ?: return@withLock
         val today = LocalDate.now(clock.withZone(location.zone))
         val days = getPrayerTimes.todayAndTomorrow(current, today)
-        val events = PrayerEventPlanner.plan(days, current.prayerConfigs, now)
+        val events = PrayerEventPlanner.plan(days, current.prayerConfigs, now, afterPrayerAdhkarEnabled())
         events.forEach(scheduler::schedule)
         Log.d(TAG, "Scheduled ${events.size} prayer events; exact=${scheduler.canScheduleExact()}")
     }

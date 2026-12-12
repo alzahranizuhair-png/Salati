@@ -24,6 +24,7 @@ class SystemEventsReceiver : BroadcastReceiver() {
         scope.launch {
             try {
                 container.scheduleCoordinator.rescheduleAll()
+                container.smartAdhkar.registerGeofences()
             } catch (e: Exception) {
                 Log.e("SystemEventsReceiver", "Reschedule after ${intent.action} failed", e)
             } finally {

@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Status-bar icon: white silhouette only. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M12,4 C8,5.6 5.5,8.8 5.5,12 L18.5,12 C18.5,8.8 16,5.6 12,4 Z M4.5,13 L19.5,13 L19.5,20 L13.5,20 L13.5,17 C13.5,16 12.8,15.4 12,15.4 C11.2,15.4 10.5,16 10.5,17 L10.5,20 L4.5,20 Z M1.5,9 L3,7 L4.5,9 L4.5,20 L1.5,20 Z M19.5,9 L21,7 L22.5,9 L22.5,20 L19.5,20 Z" />
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12,2.08L14.9,4.99L19.01,4.99L19.01,9.1L21.92,12L19.01,14.9L19.01,19.01L14.9,19.01L12,21.92L9.1,19.01L4.99,19.01L4.99,14.9L2.08,12L4.99,9.1L4.99,4.99L9.1,4.99Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.9"
+        android:strokeLineJoin="miter"
+        android:strokeMiterLimit="10"
+        android:fillColor="#00000000"/>
+    <path
+        android:pathData="M11.45,9.5C10.22,8.68 8.58,8.48 7.14,8.82L7.14,14.84C8.58,14.5 10.22,14.7 11.45,15.52Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M12.55,9.5C13.78,8.68 15.42,8.48 16.86,8.82L16.86,14.84C15.42,14.5 13.78,14.7 12.55,15.52Z"
+        android:fillColor="#FFFFFFFF"/>
 </vector>

@@ -131,7 +131,7 @@ data class QuranReaderPrefs(
 data class AppSettings(
     val location: SavedLocation? = null,
     val autoUpdateGps: Boolean = true,
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val themeMode: ThemeMode = ThemeMode.DARK,
     val dynamicColor: Boolean = false,
     val hijriOffsetDays: Int = 0,
     val ramadanIshaExtension: Boolean = true,

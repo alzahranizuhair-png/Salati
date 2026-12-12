@@ -126,23 +126,25 @@ class AdhanPlaybackService : Service() {
         private const val TAG = "AdhanPlayback"
         private const val MAX_PLAY_MS = 8 * 60_000L
 
-        fun start(context: Context, prayer: Prayer, sound: AdhanSound, friday: Boolean = false) {
+        /** @return false if the system refused to start the foreground service. */
+        fun start(context: Context, prayer: Prayer, sound: AdhanSound, friday: Boolean = false): Boolean {
             val intent = Intent(context, AdhanPlaybackService::class.java)
                 .setAction(ACTION_PLAY)
                 .putExtra(EXTRA_PRAYER, prayer.name)
                 .putExtra(EXTRA_FRIDAY, friday)
                 .putExtra(EXTRA_URI, AdhanSoundCatalog.uriFor(context, sound).toString())
-            try {
+            return try {
                 ContextCompat.startForegroundService(context, intent)
+                true
             } catch (e: Exception) {
                 // e.g. ForegroundServiceStartNotAllowedException if started outside an exempt context.
                 Log.e(TAG, "Could not start Adhan service", e)
-                (context.applicationContext as SalatiApp).container.notifications.showPrayerTime(prayer, friday)
+                false
             }
         }
 
         /** Preview from settings; uses the same path as a real Adhan. */
-        fun preview(context: Context, sound: AdhanSound) = start(context, Prayer.DHUHR, sound)
+        fun preview(context: Context, sound: AdhanSound) { start(context, Prayer.DHUHR, sound) }
 
         fun stop(context: Context) {
             context.startService(Intent(context, AdhanPlaybackService::class.java).setAction(ACTION_STOP))

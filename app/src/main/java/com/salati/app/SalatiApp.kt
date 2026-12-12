@@ -17,7 +17,7 @@ class SalatiApp : Application() {
         private set
 
     /** Application-lifetime scope for fire-and-forget work such as rescheduling. */
-    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val appScope: CoroutineScope get() = container.appScope
 
     override fun onCreate() {
         super.onCreate()
@@ -26,6 +26,7 @@ class SalatiApp : Application() {
         ContentImportWorker.enqueue(this)
         RescheduleWorker.enqueuePeriodic(this)
         observeSchedulingInputs()
+        appScope.launch { runCatching { container.smartAdhkar.registerGeofences() } }
     }
 
     /**

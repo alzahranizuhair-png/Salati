@@ -9,6 +9,8 @@ jobs:
   build:
     name: Unit tests + APK
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -30,6 +32,21 @@ jobs:
         with:
           name: salati-apk
           path: app/build/outputs/apk/**/*.apk
+
+      - name: Publish APK as a GitHub release (direct download link)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/salati-app'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          TAG="quran-v${VERSION}"
+          cp app/build/outputs/apk/release/app-release.apk Al-Quran-Al-Kareem.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Al-Quran-Al-Kareem-debug.apk
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" Al-Quran-Al-Kareem.apk Al-Quran-Al-Kareem-debug.apk \
+            --target "$GITHUB_SHA" --latest \
+            --title "القرآن الكريم ${VERSION}" \
+            --notes "نزّل الملف **Al-Quran-Al-Kareem.apk** وافتحه من جوالك للتثبيت (اسمح بالتثبيت من مصادر غير معروفة إذا طلب). ملف debug نسخة احتياطية. Built from ${GITHUB_SHA}."
 
       - name: Upload test reports
         if: always()

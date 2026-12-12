@@ -62,15 +62,15 @@ class QuranPlayerController(private val context: Context) {
     /**
      * Plays ayahs [fromAyah]..[toAyah] of [surah]. Use fromAyah == toAyah for a single ayah.
      */
-    fun play(surah: Int, surahName: String, fromAyah: Int, toAyah: Int, reciter: Reciter) {
+    fun play(surah: Int, surahName: String, fromAyah: Int, toAyah: Int, reciter: Reciter, repeatEach: Int = 1) {
         scope.launch {
             val c = runCatching { connect() }.getOrElse {
                 _state.update { s -> s.copy(error = true) }
                 return@launch
             }
-            val items = (fromAyah..toAyah).map { ayah ->
+            val items = (fromAyah..toAyah).flatMap { ayah -> List(repeatEach.coerceIn(1, 20)) { k -> ayah to k } }.map { (ayah, k) ->
                 MediaItem.Builder()
-                    .setMediaId("$surah:$ayah")
+                    .setMediaId("$surah:$ayah:$k")
                     .setUri(reciter.ayahUrl(surah, ayah))
                     .setMediaMetadata(
                         MediaMetadata.Builder()

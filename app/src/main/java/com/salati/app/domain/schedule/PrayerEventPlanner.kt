@@ -14,6 +14,8 @@ enum class PrayerEventType {
     IQAMA,
     /** Reminder N minutes before the Adhan. */
     PRE_ALERT,
+    /** Adhkar after the prayer (plus morning adhkar after Fajr, evening adhkar after Asr). */
+    AFTER_PRAYER_ADHKAR,
 }
 
 data class PrayerEvent(
@@ -55,6 +57,7 @@ object PrayerEventPlanner {
         days: List<PrayerTimes>,
         configs: Map<Prayer, PrayerConfig>,
         now: Instant,
+        afterPrayerAdhkar: Boolean = false,
     ): List<PrayerEvent> {
         val events = mutableListOf<PrayerEvent>()
         days.take(2).forEachIndexed { slot, times ->
@@ -68,6 +71,9 @@ object PrayerEventPlanner {
                 if (config.iqamaReminder && config.iqamaDelayMinutes > 0) {
                     val iqama = adhan.plus(Duration.ofMinutes(config.iqamaDelayMinutes.toLong()))
                     events += PrayerEvent(PrayerEventType.IQAMA, prayer, adhan, iqama, slot)
+                }
+                if (afterPrayerAdhkar) {
+                    events += PrayerEvent(PrayerEventType.AFTER_PRAYER_ADHKAR, prayer, adhan, silentWindowEnd(adhan, config), slot)
                 }
                 if (config.preAlertMinutes > 0) {
                     val pre = adhan.minus(Duration.ofMinutes(config.preAlertMinutes.toLong()))

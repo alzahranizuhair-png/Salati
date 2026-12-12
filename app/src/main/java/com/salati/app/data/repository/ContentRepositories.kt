@@ -25,6 +25,8 @@ class QuranRepositoryImpl(private val dao: QuranDao, private val arabicUi: () ->
 
     override fun ayahs(surah: Int): Flow<List<Ayah>> = dao.ayahs(surah).map { rows -> rows.map { it.toDomain() } }
 
+    override suspend fun ayah(surah: Int, ayah: Int): Ayah? = dao.ayah(surah * 1000 + ayah)?.toDomain()
+
     override fun bookmarks(): Flow<List<Ayah>> = dao.bookmarks().map { rows -> rows.map { it.toDomain() } }
 
     override suspend fun toggleBookmark(ayah: Ayah) {

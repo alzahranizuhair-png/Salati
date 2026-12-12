@@ -44,6 +44,23 @@ class PrayerAlarmScheduler(private val context: Context) {
         }
     }
 
+    /** End-to-end test through AlarmManager: Adhan in [adhanDelaySec], Iqama notification 60 s later. */
+    fun scheduleTest(adhanDelaySec: Long = 60) {
+        val now = System.currentTimeMillis()
+        listOf(
+            Triple(REQ_TEST_ADHAN, PrayerEventType.PRAYER, now + adhanDelaySec * 1000),
+            Triple(REQ_TEST_IQAMA, PrayerEventType.IQAMA, now + (adhanDelaySec + 60) * 1000),
+        ).forEach { (code, type, at) ->
+            val intent = Intent(context, AlarmReceiver::class.java)
+                .setAction(AlarmReceiver.ACTION_TEST)
+                .putExtra(AlarmReceiver.EXTRA_TYPE, type.name)
+            setAlarm(at, PendingIntent.getBroadcast(context, code, intent, FLAGS), clockStyle = type == PrayerEventType.PRAYER)
+        }
+    }
+
+    /** The next alarm-clock alarm registered by this app or another, for diagnostics. */
+    fun nextAlarmClockMillis(): Long? = alarmManager.nextAlarmClock?.triggerTime
+
     fun scheduleRestore(atMillis: Long) {
         setAlarm(atMillis, restoreIntent(), clockStyle = true)
     }
@@ -88,5 +105,7 @@ class PrayerAlarmScheduler(private val context: Context) {
         const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         const val REQ_RESTORE = 900
         const val REQ_SHOW = 901
+        const val REQ_TEST_ADHAN = 950
+        const val REQ_TEST_IQAMA = 951
     }
 }

@@ -36,6 +36,7 @@ interface SettingsRepository {
 interface QuranRepository {
     fun surahs(): Flow<List<Surah>>
     fun ayahs(surah: Int): Flow<List<Ayah>>
+    suspend fun ayah(surah: Int, ayah: Int): Ayah?
     fun bookmarks(): Flow<List<Ayah>>
     suspend fun toggleBookmark(ayah: Ayah)
     suspend fun search(query: String, limit: Int = 100): List<AyahSearchResult>

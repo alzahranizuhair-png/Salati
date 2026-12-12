@@ -47,7 +47,34 @@ class RuntimeStateStore(context: Context) {
         store.edit { if (id == null) it.remove(ZEN_RULE_ID) else it[ZEN_RULE_ID] = id }
     }
 
+    /** Small rolling diagnostics log (newest first), shown in the diagnostics screen. */
+    val eventLog: Flow<List<String>> = store.data.map { prefs ->
+        prefs[EVENT_LOG]?.split(LOG_SEPARATOR)?.filter { it.isNotBlank() } ?: emptyList()
+    }
+
+    suspend fun log(message: String) {
+        val stamp = java.time.LocalDateTime.now().withNano(0).toString().replace('T', ' ')
+        store.edit { prefs ->
+            val existing = prefs[EVENT_LOG]?.split(LOG_SEPARATOR)?.filter { it.isNotBlank() } ?: emptyList()
+            prefs[EVENT_LOG] = (listOf("$stamp  $message") + existing).take(MAX_LOG).joinToString(LOG_SEPARATOR)
+        }
+    }
+
+    suspend fun clearLog() {
+        store.edit { it.remove(EVENT_LOG) }
+    }
+
+    val onboardingDone: Flow<Boolean> = store.data.map { it[ONBOARDING_DONE] ?: false }
+
+    suspend fun setOnboardingDone(done: Boolean) {
+        store.edit { it[ONBOARDING_DONE] = done }
+    }
+
     private companion object {
+        val EVENT_LOG = stringPreferencesKey("event_log")
+        val ONBOARDING_DONE = androidx.datastore.preferences.core.booleanPreferencesKey("onboarding_done")
+        const val LOG_SEPARATOR = "\u001E"
+        const val MAX_LOG = 80
         val SESSION = stringPreferencesKey("silence_session")
         val CONTENT_VERSION = intPreferencesKey("content_version")
         val ZEN_RULE_ID = stringPreferencesKey("zen_rule_id")
